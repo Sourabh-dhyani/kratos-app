@@ -10,7 +10,7 @@ export default function StarterPage({
     navigate("/login");
   };
   return (
-    <section className="relative w-full h-dvh overflow-hidden bg-black">
+    <section className="relative w-full h-full min-h-full overflow-hidden bg-black">
       {/* Full-Screen Background Image */}
       <img
         src={imageSrc}
@@ -22,7 +22,7 @@ export default function StarterPage({
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
       {/* Bottom-Anchored Content */}
-      <div className="absolute inset-0 z-10 flex flex-col justify-between px-6 pt-12 pb-10">
+      <div className="absolute inset-0 z-10 flex flex-col justify-between px-6 pt-8 md:pt-14 pb-10">
         {/* Top Brand Logo */}
         <img
           src="/logo.png"

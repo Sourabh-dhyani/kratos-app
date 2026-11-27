@@ -5,7 +5,7 @@ export default function Login() {
   const navigate = useNavigate();
 
   return (
-    <main className="flex min-h-dvh items-center bg-white px-5 py-8 font-sans text-[#0F1035]">
+    <main className="flex min-h-full items-center bg-white px-5 pt-16 pb-10 font-sans text-[#0F1035]">
       <section className="mx-auto w-full max-w-md">
         <div className="mb-8 flex justify-center">
           <img

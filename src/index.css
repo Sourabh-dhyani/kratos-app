@@ -2,6 +2,7 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #FF5900;
 }
 
 @layer base {
@@ -9,6 +10,13 @@
     font-family: var(--font-sans);
   }
 }
-@theme {
---color-primary: #FF5900;
+
+/* Hide scrollbars while maintaining scroll functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
