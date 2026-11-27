@@ -11,7 +11,7 @@ export const PRODUCTS = [
     price: 79,
     rating: 4.9,
     reviews: 142,
-    image: "/insole_carbon_pro.jpg",
+    image: "/loginpage.jpg",
     description: "Aerospace-grade full carbon fiber plate engineered for maximum energy return and PR breakthroughs.",
   },
   {
@@ -44,7 +44,7 @@ export const PRODUCTS = [
     price: 49,
     rating: 4.7,
     reviews: 115,
-    image: "/insole_cloud_recover.jpg",
+    image: "/insole_carbon_pro.jpg",
     description: "High-density memory foam with anatomical arch contouring to ease plantar fasciitis and fatigued arches.",
   },
   {
@@ -55,7 +55,7 @@ export const PRODUCTS = [
     price: 54,
     rating: 4.8,
     reviews: 64,
-    image: "/insole_all_day.jpg",
+    image: "/loginpage.jpg",
     description: "Low-profile orthotic support engineered to slip into any casual sneakers, work boots, or dress shoes.",
   },
   {
@@ -66,7 +66,7 @@ export const PRODUCTS = [
     price: 74,
     rating: 4.9,
     reviews: 52,
-    image: "/insole_trail.jpg",
+    image: "/loginpage.jpg",
     description: "Ballistic puncture-resistant carbon plate shield for technical mountain trails and rugged terrain.",
   },
 ];

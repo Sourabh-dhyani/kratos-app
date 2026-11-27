@@ -37,7 +37,7 @@ export default function Orders() {
 
           <div className="flex items-center gap-3">
             <img
-              src="/insole_carbon_pro.jpg"
+              src="/loginpage.jpg"
               alt="Kratos Carbon Pro"
               className="h-14 w-14 rounded-xl object-cover border border-neutral-200"
             />
