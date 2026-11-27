@@ -3,9 +3,11 @@ import { Package, Truck, CheckCircle2, ChevronRight, RotateCcw } from "lucide-re
 import Navbar from "../components/Navbar";
 import BottomNavbar from "../components/BottomNavbar";
 import { useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 export default function Orders() {
   const navigate = useNavigate();
+  const { showToast } = useCart();
 
   return (
     <div className="min-h-full bg-white font-sans text-[#0F1035] pb-24">
@@ -100,8 +102,8 @@ export default function Orders() {
               </button>
               <button
                 type="button"
-                onClick={() => alert("Warranty Active: 320 days remaining.")}
-                className="flex-1 rounded-lg bg-neutral-100 py-1.5 text-xs font-bold text-[#0F1035] hover:bg-neutral-200"
+                onClick={() => showToast("🛡️ Carbon Shield Warranty: 320 days active.")}
+                className="flex-1 rounded-lg bg-neutral-100 py-1.5 text-xs font-bold text-[#0F1035] hover:bg-neutral-200 transition active:scale-95"
               >
                 View Warranty
               </button>

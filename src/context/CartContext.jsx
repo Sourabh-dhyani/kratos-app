@@ -103,6 +103,10 @@ export function CartProvider({ children }) {
     showToast("Item removed from cart");
   };
 
+  const clearCart = () => {
+    setCart([]);
+  };
+
   const updateQuantity = (id, delta) => {
     setCart((prev) =>
       prev
@@ -147,9 +151,11 @@ export function CartProvider({ children }) {
         addToCart,
         removeFromCart,
         updateQuantity,
+        clearCart,
         wishlist,
         toggleWishlist,
         isInWishlist,
+        showToast,
         toastMessage,
       }}
     >
@@ -164,10 +170,23 @@ export function CartProvider({ children }) {
   );
 }
 
+const DEFAULT_CONTEXT = {
+  products: PRODUCTS,
+  cart: [],
+  cartCount: 0,
+  cartSubtotal: 0,
+  addToCart: () => {},
+  removeFromCart: () => {},
+  updateQuantity: () => {},
+  clearCart: () => {},
+  wishlist: [],
+  toggleWishlist: () => {},
+  isInWishlist: () => false,
+  showToast: () => {},
+  toastMessage: "",
+};
+
 export function useCart() {
   const context = useContext(CartContext);
-  if (!context) {
-    throw new Error("useCart must be used within a CartProvider");
-  }
-  return context;
+  return context || DEFAULT_CONTEXT;
 }

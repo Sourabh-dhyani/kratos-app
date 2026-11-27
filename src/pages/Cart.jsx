@@ -6,7 +6,7 @@ import BottomNavbar from "../components/BottomNavbar";
 
 export default function Cart() {
   const navigate = useNavigate();
-  const { cart, removeFromCart, updateQuantity, cartSubtotal } = useCart();
+  const { cart, removeFromCart, updateQuantity, cartSubtotal, clearCart, showToast } = useCart();
   const shipping = cartSubtotal > 50 ? 0 : 5.99;
   const total = cartSubtotal + (cart.length > 0 ? shipping : 0);
 
@@ -123,7 +123,8 @@ export default function Cart() {
               <button
                 type="button"
                 onClick={() => {
-                  alert("🎉 Order placed successfully! Thank you for choosing Kratos.");
+                  clearCart();
+                  showToast("🎉 Order placed successfully! Tracking active in Orders.");
                   navigate("/orders");
                 }}
                 className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-white shadow-md active:scale-95 transition"
