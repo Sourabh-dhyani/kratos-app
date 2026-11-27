@@ -37,7 +37,7 @@ export default function Orders() {
 
           <div className="flex items-center gap-3">
             <img
-              src="/loginpage.jpg"
+              src="/insole_carbon_pro.jpg"
               alt="Kratos Carbon Pro"
               className="h-14 w-14 rounded-xl object-cover border border-neutral-200"
             />
@@ -80,7 +80,7 @@ export default function Orders() {
 
             <div className="flex items-center gap-3">
               <img
-                src="/loginpage.jpg"
+                src="/insole_aero_lite.jpg"
                 alt="Kratos Aero Lite"
                 className="h-12 w-12 rounded-xl object-cover border border-neutral-200"
               />

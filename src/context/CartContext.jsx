@@ -11,7 +11,7 @@ export const PRODUCTS = [
     price: 79,
     rating: 4.9,
     reviews: 142,
-    image: "/loginpage.jpg",
+    image: "/insole_carbon_pro.jpg",
     description: "Aerospace-grade full carbon fiber plate engineered for maximum energy return and PR breakthroughs.",
   },
   {
@@ -22,7 +22,7 @@ export const PRODUCTS = [
     price: 59,
     rating: 4.8,
     reviews: 98,
-    image: "/loginpage.jpg",
+    image: "/insole_aero_lite.jpg",
     description: "Ultra-lightweight composite blend designed for daily training miles and responsive shock absorption.",
   },
   {
@@ -33,7 +33,7 @@ export const PRODUCTS = [
     price: 69,
     rating: 4.9,
     reviews: 76,
-    image: "/loginpage.jpg",
+    image: "/insole_court_grip.jpg",
     description: "Reinforced torsional shank designed for intense lateral cuts in basketball, tennis, and pickleball.",
   },
   {
@@ -44,7 +44,7 @@ export const PRODUCTS = [
     price: 49,
     rating: 4.7,
     reviews: 115,
-    image: "/loginpage.jpg",
+    image: "/insole_cloud_recover.jpg",
     description: "High-density memory foam with anatomical arch contouring to ease plantar fasciitis and fatigued arches.",
   },
   {
@@ -55,7 +55,7 @@ export const PRODUCTS = [
     price: 54,
     rating: 4.8,
     reviews: 64,
-    image: "/loginpage.jpg",
+    image: "/insole_all_day.jpg",
     description: "Low-profile orthotic support engineered to slip into any casual sneakers, work boots, or dress shoes.",
   },
   {
@@ -66,7 +66,7 @@ export const PRODUCTS = [
     price: 74,
     rating: 4.9,
     reviews: 52,
-    image: "/loginpage.jpg",
+    image: "/insole_trail.jpg",
     description: "Ballistic puncture-resistant carbon plate shield for technical mountain trails and rugged terrain.",
   },
 ];
