@@ -44,16 +44,6 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Center: Brand Name */}
-        <button
-          type="button"
-          onClick={() => navigate("/home")}
-          className="flex items-center gap-1 text-sm font-black tracking-widest uppercase text-[#0F1035] hover:text-primary transition"
-        >
-          <span>KRATOS</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-        </button>
-
         {/* Right: Wishlist + Cart + Menu */}
         <div className="flex items-center gap-2.5 text-[#0F1035]">
           <button
@@ -96,9 +86,8 @@ export default function Navbar() {
       </header>
 
       {/* Full-Screen Navigation Menu Overlay */}
-      {isMenuOpen && (
+      {/* {isMenuOpen && (
         <div className="fixed inset-0 z-50 flex h-full w-full flex-col bg-white rounded-none shadow-none overflow-y-auto no-scrollbar animate-in fade-in duration-200">
-          {/* Menu Top Header (Full Width, No Rounded Border) */}
           <div className="sticky top-0 z-20 flex items-center justify-between border-b border-neutral-100 bg-white/95 px-5 pt-4 md:pt-12 pb-3.5 backdrop-blur-md">
             <div className="flex items-center gap-2">
               <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-white font-black text-xs shadow-sm">
@@ -123,7 +112,6 @@ export default function Navbar() {
             </button>
           </div>
 
-            {/* Athlete Quick Banner */}
             <div className="p-4 pb-2">
               <button
                 type="button"
@@ -149,9 +137,7 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Navigation Sections */}
             <nav className="flex-1 px-4 py-2 space-y-4">
-              {/* Category 1: Gear & Fit */}
               <div>
                 <p className="px-2 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
                   Shop & Gear
@@ -238,7 +224,6 @@ export default function Navbar() {
                 </div>
               </div>
 
-              {/* Category 2: Cart & Bag */}
               <div>
                 <p className="px-2 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
                   Cart & Saved
@@ -306,7 +291,6 @@ export default function Navbar() {
                 </div>
               </div>
 
-              {/* Category 3: Orders & Account */}
               <div>
                 <p className="px-2 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
                   Account & Support
@@ -364,7 +348,6 @@ export default function Navbar() {
                 </div>
               </div>
 
-              {/* Tech Callout Card */}
               <div className="rounded-2xl border border-neutral-200 bg-[#F7F8FA] p-3.5 space-y-1.5">
                 <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#0F1035]">
                   <ShieldCheck className="h-4 w-4 text-emerald-600" />
@@ -376,7 +359,6 @@ export default function Navbar() {
               </div>
             </nav>
 
-            {/* Bottom Actions */}
             <div className="p-4 border-t border-neutral-100 bg-white space-y-2 mt-auto">
               <button
                 type="button"
@@ -391,7 +373,7 @@ export default function Navbar() {
               </p>
             </div>
         </div>
-      )}
+      )} */}
     </>
   );
 }

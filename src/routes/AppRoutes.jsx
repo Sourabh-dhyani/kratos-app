@@ -10,6 +10,8 @@ import Orders from "../pages/Orders";
 import Profile from "../pages/Profile";
 import Cart from "../pages/Cart";
 import Wishlist from "../pages/Wishlist";
+import ProductDetails from "../pages/ProductDetails";
+import Checkout from "../pages/Checkout";
 
 const AppRoutes = () => {
   return (
@@ -25,6 +27,8 @@ const AppRoutes = () => {
       <Route path="/cart" element={<Cart />} />
       <Route path="/wishlist" element={<Wishlist />} />
       <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="/product/:id" element={<ProductDetails />} />
+      <Route path="/checkout" element={<Checkout />} />
     </Routes>
   );
 };

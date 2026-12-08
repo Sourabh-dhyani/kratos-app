@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useState } from "react";
+import toast from "react-hot-toast";
 
 const CartContext = createContext(null);
+const AVAILABLE_SIZES = ["6", "7", "8", "9", "10", "10.5", "11", "12"];
 
 export const PRODUCTS = [
   {
@@ -11,6 +13,7 @@ export const PRODUCTS = [
     price: 79,
     rating: 4.9,
     reviews: 142,
+    sizes: AVAILABLE_SIZES,
     image: "/loginpage.jpg",
     description: "Aerospace-grade full carbon fiber plate engineered for maximum energy return and PR breakthroughs.",
   },
@@ -22,6 +25,7 @@ export const PRODUCTS = [
     price: 59,
     rating: 4.8,
     reviews: 98,
+    sizes: AVAILABLE_SIZES,
     image: "/insole_aero_lite.jpg",
     description: "Ultra-lightweight composite blend designed for daily training miles and responsive shock absorption.",
   },
@@ -33,6 +37,7 @@ export const PRODUCTS = [
     price: 69,
     rating: 4.9,
     reviews: 76,
+    sizes: AVAILABLE_SIZES,
     image: "/insole_court_grip.jpg",
     description: "Reinforced torsional shank designed for intense lateral cuts in basketball, tennis, and pickleball.",
   },
@@ -44,6 +49,7 @@ export const PRODUCTS = [
     price: 49,
     rating: 4.7,
     reviews: 115,
+    sizes: AVAILABLE_SIZES,
     image: "/insole_carbon_pro.jpg",
     description: "High-density memory foam with anatomical arch contouring to ease plantar fasciitis and fatigued arches.",
   },
@@ -55,6 +61,7 @@ export const PRODUCTS = [
     price: 54,
     rating: 4.8,
     reviews: 64,
+    sizes: AVAILABLE_SIZES,
     image: "/loginpage.jpg",
     description: "Low-profile orthotic support engineered to slip into any casual sneakers, work boots, or dress shoes.",
   },
@@ -66,6 +73,7 @@ export const PRODUCTS = [
     price: 74,
     rating: 4.9,
     reviews: 52,
+    sizes: AVAILABLE_SIZES,
     image: "/loginpage.jpg",
     description: "Ballistic puncture-resistant carbon plate shield for technical mountain trails and rugged terrain.",
   },
@@ -76,21 +84,21 @@ export function CartProvider({ children }) {
     { ...PRODUCTS[0], quantity: 1, size: "10.5 US" },
   ]);
   const [wishlist, setWishlist] = useState([2]); // Product id 2 initially saved
-  const [toastMessage, setToastMessage] = useState("");
 
   const showToast = (msg) => {
-    setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage("");
-    }, 2400);
+    toast(msg, { duration: 2600 });
   };
 
   const addToCart = (product, size = "10 US") => {
     setCart((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
+      const existing = prev.find(
+        (item) => item.id === product.id && item.size === size
+      );
       if (existing) {
         return prev.map((item) =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+          item.id === product.id && item.size === size
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
         );
       }
       return [...prev, { ...product, quantity: 1, size }];
@@ -98,8 +106,12 @@ export function CartProvider({ children }) {
     showToast(`Added ${product.name} to cart!`);
   };
 
-  const removeFromCart = (id) => {
-    setCart((prev) => prev.filter((item) => item.id !== id));
+  const removeFromCart = (id, size) => {
+    setCart((prev) =>
+      prev.filter(
+        (item) => item.id !== id || (size != null && item.size !== size)
+      )
+    );
     showToast("Item removed from cart");
   };
 
@@ -107,11 +119,11 @@ export function CartProvider({ children }) {
     setCart([]);
   };
 
-  const updateQuantity = (id, delta) => {
+  const updateQuantity = (id, delta, size) => {
     setCart((prev) =>
       prev
         .map((item) => {
-          if (item.id === id) {
+          if (item.id === id && (size == null || item.size === size)) {
             const newQty = item.quantity + delta;
             return newQty > 0 ? { ...item, quantity: newQty } : null;
           }
@@ -156,16 +168,9 @@ export function CartProvider({ children }) {
         toggleWishlist,
         isInWishlist,
         showToast,
-        toastMessage,
       }}
     >
       {children}
-      {/* Global In-App Toast Notification */}
-      {toastMessage && (
-        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 rounded-full bg-[#0F1035] px-4 py-2 text-xs font-semibold text-white shadow-xl transition-all duration-200">
-          <span>{toastMessage}</span>
-        </div>
-      )}
     </CartContext.Provider>
   );
 }
@@ -183,7 +188,6 @@ const DEFAULT_CONTEXT = {
   toggleWishlist: () => {},
   isInWishlist: () => false,
   showToast: () => {},
-  toastMessage: "",
 };
 
 export function useCart() {

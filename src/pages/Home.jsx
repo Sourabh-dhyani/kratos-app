@@ -17,7 +17,7 @@ const CATEGORIES = ["All", "Running", "Court & Turf", "Everyday", "Recovery"];
 
 export default function Home() {
   const navigate = useNavigate();
-  const { products, addToCart, isInWishlist, toggleWishlist } = useCart();
+  const { products, addToCart } = useCart();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -133,7 +133,7 @@ export default function Home() {
 
           <div className="grid grid-cols-2 gap-3">
             {filteredInsoles.slice(0, 4).map((item) => {
-              const saved = isInWishlist(item.id);
+              // const saved = isInWishlist(item.id);
               return (
                 <article
                   key={item.id}
@@ -146,18 +146,6 @@ export default function Home() {
                         alt={item.name}
                         className="h-full w-full object-cover"
                       />
-                      <button
-                        type="button"
-                        onClick={() => toggleWishlist(item.id)}
-                        aria-label={`Save ${item.name}`}
-                        className={`absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full border border-neutral-200 bg-white transition ${
-                          saved ? "text-red-500 fill-red-500" : "text-[#0F1035]"
-                        }`}
-                      >
-                        <Heart
-                          className={`h-3.5 w-3.5 ${saved ? "fill-red-500" : ""}`}
-                        />
-                      </button>
                     </div>
 
                     <p className="mt-2.5 text-[11px] font-medium text-neutral-400">
@@ -168,58 +156,15 @@ export default function Home() {
                     </h3>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between">
+                           <div className="mt-3">
                     <span className="text-sm font-extrabold text-[#0F1035]">
                       ${item.price}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => addToCart(item)}
-                      aria-label={`Add ${item.name} to cart`}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F1035] text-white hover:bg-primary transition active:scale-95"
-                    >
-                      <Plus className="h-4 w-4" />
-                    </button>
                   </div>
                 </article>
               );
             })}
           </div>
-        </section>
-
-        {/* Quick Actions: Fit Finder & Warranty */}
-        <section className="grid grid-cols-2 gap-3">
-          <button
-            type="button"
-            onClick={() => navigate("/fit-guide")}
-            className="text-left rounded-2xl border border-neutral-200 bg-[#F7F8FA] p-3.5 hover:border-primary/40 transition active:scale-95"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white border border-neutral-200 text-primary">
-              <Footprints className="h-4 w-4" />
-            </div>
-            <h3 className="mt-2.5 text-xs font-bold text-[#0F1035]">
-              Arch Fit Guide
-            </h3>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-neutral-500">
-              Match your arch type in 30 seconds.
-            </p>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => navigate("/orders")}
-            className="text-left rounded-2xl border border-neutral-200 bg-[#F7F8FA] p-3.5 hover:border-primary/40 transition active:scale-95"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white border border-neutral-200 text-[#0F1035]">
-              <ShieldCheck className="h-4 w-4" />
-            </div>
-            <h3 className="mt-2.5 text-xs font-bold text-[#0F1035]">
-              Register Warranty
-            </h3>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-neutral-500">
-              Activate your 1-year carbon guarantee.
-            </p>
-          </button>
         </section>
       </main>
 
