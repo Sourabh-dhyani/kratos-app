@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import Lenis from "lenis";
 import {
   Wifi,
   Battery,
@@ -9,6 +10,9 @@ import {
 
 export default function IPhoneWrapper({ children }) {
   const location = useLocation();
+  const lenisRef = useRef(null);
+  const scrollWrapperRef = useRef(null);
+  const scrollContentRef = useRef(null);
 
   const [isIslandExpanded, setIsIslandExpanded] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
@@ -57,6 +61,35 @@ export default function IPhoneWrapper({ children }) {
 
   // Determine if active page has a dark background (StarterPage has black background)
   const isDarkPage = location.pathname === "/";
+
+  useEffect(() => {
+    const wrapper = isMobileScreen ? window : scrollWrapperRef.current;
+    const content = isMobileScreen
+      ? document.documentElement
+      : scrollContentRef.current;
+
+    if (!wrapper || !content) return undefined;
+
+    const lenis = new Lenis({
+      wrapper,
+      content,
+      eventsTarget: wrapper,
+      smoothWheel: true,
+      allowNestedScroll: true,
+      autoRaf: true,
+    });
+
+    lenisRef.current = lenis;
+
+    return () => {
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, [isMobileScreen]);
+
+  useEffect(() => {
+    lenisRef.current?.scrollTo(0, { immediate: true });
+  }, [location.pathname]);
 
   // Toggle dynamic island animation
   const handleIslandClick = (e) => {
@@ -182,8 +215,13 @@ export default function IPhoneWrapper({ children }) {
             </div>
 
             {/* Screen Content Wrapper */}
-            <div className="relative h-full w-full overflow-y-auto no-scrollbar">
-              {children}
+            <div
+              ref={scrollWrapperRef}
+              className="relative h-full w-full overflow-y-auto no-scrollbar"
+            >
+              <div ref={scrollContentRef} className="min-h-full">
+                {children}
+              </div>
             </div>
 
             {/* iOS Bottom Home Indicator Bar */}
